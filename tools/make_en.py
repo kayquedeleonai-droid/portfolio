@@ -1,9 +1,9 @@
-"""Gera public/en/index.html a partir de public/index.html (versão PT).
+"""Gera public/index.html (inglês, versão principal) a partir de public/pt/index.html (português).
 Rode depois de qualquer mudança na versão em português: python3 tools/make_en.py"""
 import json, re, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PT = os.path.join(ROOT, "public", "index.html")
-EN = os.path.join(ROOT, "public", "en", "index.html")
+PT = os.path.join(ROOT, "public", "pt", "index.html")
+EN = os.path.join(ROOT, "public", "index.html")
 SITE = "https://portfolio.kayquedeleon.app"
 s = open(PT, encoding="utf-8").read()
 
@@ -18,9 +18,10 @@ rep('<html lang="pt-BR" class="crt">', '<html lang="en" class="crt">')
 s = re.sub(r"<title>.*?</title>", "<title>Kayque Deleon | AI Artist &amp; 3D Artist · Films and commercials made with AI</title>", s, count=1, flags=re.S)
 s = re.sub(r'<meta name="description" content="[^"]*">',
   '<meta name="description" content="Kayque Deleon is an AI artist and 3D artist based in São Paulo, Brazil, creating films and commercials with artificial intelligence for Volkswagen, GWM, HBO Max, Philips Avent, Seara, Doriana, Bis and Mãe Terra.">', s, count=1)
-rep(f'<link rel="canonical" href="{SITE}/">', f'<link rel="canonical" href="{SITE}/en/">')
+rep(f'<link rel="canonical" href="{SITE}/pt/">', f'<link rel="canonical" href="{SITE}/">')
 rep('<meta property="og:locale" content="pt_BR">', '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="pt_BR">')
-rep(f'<meta property="og:url" content="{SITE}/">', f'<meta property="og:url" content="{SITE}/en/">')
+rep(f'<meta property="og:url" content="{SITE}/pt/">', f'<meta property="og:url" content="{SITE}/">')
+rep(f'content="{SITE}/og-pt.jpg"', f'content="{SITE}/og.jpg"')
 s = re.sub(r'<meta property="og:title" content="[^"]*">', '<meta property="og:title" content="Kayque Deleon | AI Artist &amp; 3D Artist">', s, count=1)
 s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Films and commercials made with artificial intelligence for Volkswagen, GWM, HBO Max, Philips Avent, Seara and other brands.">', s, count=1)
 s = re.sub(r'<meta name="twitter:title" content="[^"]*">', '<meta name="twitter:title" content="Kayque Deleon | AI Artist &amp; 3D Artist">', s, count=1)
@@ -32,7 +33,7 @@ g = json.loads(m.group(1))
 for n in g["@graph"]:
     t = n.get("@type")
     if t == "ProfilePage":
-        n.update({"@id": SITE + "/en/#page", "url": SITE + "/en/", "name": "Kayque Deleon | AI Artist & 3D Artist", "inLanguage": "en"})
+        n.update({"@id": SITE + "/#page", "url": SITE + "/", "name": "Kayque Deleon | AI Artist & 3D Artist", "inLanguage": "en"})
     elif t == "Person":
         n["jobTitle"] = ["AI Artist", "3D Artist", "Lookdev Artist", "Surfacing Artist", "Character Modeler", "Artista de IA", "Artista 3D"]
         n["description"] = "AI artist and 3D artist based in São Paulo, Brazil. Creates films and commercials with artificial intelligence for major brands, with ten years of experience in 3D as a Lookdev and Surfacing Artist."
@@ -55,7 +56,7 @@ pairs = [
  ('<a href="#trabalhos" class="pill white">Trabalhos</a>', '<a href="#trabalhos" class="pill white">Work</a>'),
  ('<a href="#sobre" class="pill white">Sobre</a>', '<a href="#sobre" class="pill white">About</a>'),
  ('<a href="#contato" class="pill white">Contato</a>', '<a href="#contato" class="pill white">Contact</a>'),
- ('<a href="/en/" class="pill lang" hreflang="en" lang="en" aria-label="English version">EN</a>', '<a href="/" class="pill lang" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>'),
+ ('<a href="/" class="pill lang" hreflang="en" lang="en" aria-label="English version">EN</a>', '<a href="/pt/" class="pill lang" hreflang="pt-BR" lang="pt-BR" aria-label="Versão em português">PT</a>'),
  ('aria-label="Marcas"', 'aria-label="Brands"'),
  ('<p class="role">Artista de IA · Artista 3D</p>', '<p class="role">AI Artist · 3D Artist</p>'),
  ('<h1>Filmes e campanhas criados com IA para grandes marcas.</h1>', '<h1>Films and campaigns made with AI for major brands.</h1>'),
@@ -99,7 +100,7 @@ pairs = [
  ('${b.pieces.length>1?"peças":"peça"}', '${b.pieces.length>1?"pieces":"piece"}'),
  ('alt="${p.t}, filme com IA para ${b.name} por Kayque Deleon"', 'alt="${p.t}, AI film for ${b.name} by Kayque Deleon"'),
  ('`<a class="navl" href="#trabalhos">Trabalhos</a><a class="navl" href="#sobre">Sobre</a><a class="navl" href="#contato">Contato</a>',
-  '`<a class="navl" href="#trabalhos">Work</a><a class="navl" href="#sobre">About</a><a class="navl" href="#contato">Contact</a><a class="navl" href="/" hreflang="pt-BR">Português</a>'),
+  '`<a class="navl" href="#trabalhos">Work</a><a class="navl" href="#sobre">About</a><a class="navl" href="#contato">Contact</a><a class="navl" href="/pt/" hreflang="pt-BR">Português</a>'),
  ('" · em parceria com "', '" · in partnership with "'),
  ('"Preencha nome, um e-mail válido e a mensagem."', '"Please fill in your name, a valid email and a message."'),
  ('"Enviando…"', '"Sending…"'),
@@ -123,13 +124,22 @@ for a, b in [("Transformação, AI film", "Transformation, AI film"), ("O Poder 
              ("Galeria Seara Gourmet, AI", "Seara Gourmet Gallery, AI"), ('Coruja — Hero 30", AI', 'Owl — Hero 30", AI'), ("Biscoitos, AI", "Cookies, AI")]:
     s = s.replace(a, b)
 
+# sugestão de português para quem usa navegador em PT (sem redirecionar, para não atrapalhar o Google)
+toast = '''<div class="pt-toast" id="ptToast" lang="pt-BR" hidden><a href="/pt/" hreflang="pt-BR" id="ptGo">Ver em português <span aria-hidden="true">→</span></a><button type="button" aria-label="Fechar" id="ptX">×</button></div>
+<script>(function(){try{var t=document.getElementById("ptToast");if(localStorage.getItem("langChoice"))return;if(!/^pt/i.test(navigator.language||""))return;t.hidden=false;
+document.getElementById("ptX").onclick=function(){t.hidden=true;localStorage.setItem("langChoice","en");};
+document.getElementById("ptGo").onclick=function(){localStorage.setItem("langChoice","pt");};}catch(e){}})();</script>
+</body>'''
+s = s.replace("</body>", toast, 1)
+s = s.replace("/* ---------- Efeitos de TV ---------- */", ".pt-toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:320;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 8px 0 18px;white-space:nowrap;border-radius:999px;background:var(--accent);color:#06201d;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.4)}\n.pt-toast[hidden]{display:none}\n@media (max-width:640px){.pt-toast{top:70px;height:40px;font-size:14px}}\n.pt-toast button{width:30px;height:30px;border-radius:50%;background:rgba(6,32,29,.15);color:#06201d;font-size:18px;line-height:1}\n/* ---------- Efeitos de TV ---------- */", 1)
+
 # caminhos relativos -> absolutos (a página fica em /en/)
 s = re.sub(r'(?<![/\w])(media|logos)/', r'/\1/', s)
 
 # checagem: nada de português sobrando no texto visível
-leftover = [w for w in ["Trabalhos", "Sobre</", "Contato<", "Ver trabalhos", "Enviar", "Mensagem", "parceria", "peças", "Filmes e campanhas", "Vamos criar"] if w in s]
+leftover = [w for w in ["Trabalhos", "Sobre</", "Contato<", "Ver trabalhos", "Enviar", "Mensagem", "parceria", "peças", "Filmes e campanhas", "Vamos criar"] if w in s.replace("Ver em português","")]
 if leftover:
     raise SystemExit("Sobrou português: " + ", ".join(leftover))
 os.makedirs(os.path.dirname(EN), exist_ok=True)
 open(EN, "w", encoding="utf-8").write(s)
-print("en/index.html gerado", len(s))
+print("index.html (EN) gerado", len(s))
