@@ -8,6 +8,9 @@
 <meta name="author" content="Kayque Deleon">
 <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="https://portfolio.kayquedeleon.app/">
+<link rel="alternate" hreflang="pt-BR" href="https://portfolio.kayquedeleon.app/">
+<link rel="alternate" hreflang="en" href="https://portfolio.kayquedeleon.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://portfolio.kayquedeleon.app/">
 <meta name="theme-color" content="#0b0b0b">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="pt_BR">
@@ -48,6 +51,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .top-r{display:flex;gap:8px}
 .pill{height:56px;padding:0 26px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:17px;transition:transform .2s ease,background .2s}
 .pill:hover{transform:scale(1.04)}
+.pill.lang{background:rgba(20,20,20,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);font-size:14px;letter-spacing:.06em;padding:0 18px}
 .pill.accent{background:var(--accent);color:#06201d}
 .pill.white{background:rgba(20,20,20,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
 .dot3{width:56px;height:56px;border-radius:50%;background:rgba(20,20,20,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}
@@ -213,6 +217,8 @@ footer h2 a,footer h2 span{color:var(--accent)}
   .pill.white{display:none}
   .pill,.mark{height:46px!important;padding:0 16px!important;font-size:15px!important}
   .dot3{width:46px;height:46px}
+  .pill.lang{padding:0 12px!important;font-size:13px!important}
+  .mark{padding:0 14px!important}
   .top-r{gap:6px}
   .hero-card{padding:0 16px 28px}
   .meta{flex-direction:column;gap:4px;padding:12px 4px 0}
@@ -310,6 +316,7 @@ html.lb-open body::before,html.lb-open body::after,html.lb-open .vignette{displa
     <a href="#trabalhos" class="pill white">Trabalhos</a>
     <a href="#sobre" class="pill white">Sobre</a>
     <a href="#contato" class="pill white">Contato</a>
+    <a href="/en/" class="pill lang" hreflang="en" lang="en" aria-label="English version">EN</a>
     <a href="https://www.instagram.com/kayquedeleon.ai/" target="_blank" rel="noopener" class="pill accent">Instagram</a>
     <button class="dot3" id="menuBtn" aria-label="Marcas"><i></i></button>
   </div>
@@ -331,7 +338,7 @@ html.lb-open body::before,html.lb-open body::after,html.lb-open .vignette{displa
 
 <section class="intro" id="trabalhos">
   <h2>Trabalhos<br>selecionados</h2>
-  <p><b><span id="count">13</span> filmes para <span id="bcount">7</span> marcas.</b> Comerciais, peças digitais e conteúdos de campanha produzidos com inteligência artificial e 3D.</p>
+  <p><b><span id="count">14</span> filmes para <span id="bcount">8</span> marcas.</b> Comerciais, peças digitais e conteúdos de campanha produzidos com inteligência artificial e 3D.</p>
 </section>
 
 <main class="brands" id="brands">

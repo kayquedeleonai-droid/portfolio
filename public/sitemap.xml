@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://portfolio.kayquedeleon.app/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.kayquedeleon.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.kayquedeleon.app/en/"/>
     <image:image><image:loc>https://portfolio.kayquedeleon.app/media/kayque.jpg</image:loc></image:image>
     <video:video><video:thumbnail_loc>https://portfolio.kayquedeleon.app/media/volks-meteor.jpg</video:thumbnail_loc><video:title>Volks Meteor | filme com IA por Kayque Deleon</video:title><video:description>Filme criado com inteligência artificial por Kayque Deleon, artista de IA e artista 3D.</video:description><video:content_loc>https://portfolio.kayquedeleon.app/media/volks-meteor.mp4</video:content_loc></video:video>
     <video:video><video:thumbnail_loc>https://portfolio.kayquedeleon.app/media/volks-transformacao.jpg</video:thumbnail_loc><video:title>Volks Transformacao | filme com IA por Kayque Deleon</video:title><video:description>Filme criado com inteligência artificial por Kayque Deleon, artista de IA e artista 3D.</video:description><video:content_loc>https://portfolio.kayquedeleon.app/media/volks-transformacao.mp4</video:content_loc></video:video>
@@ -18,5 +20,12 @@
     <video:video><video:thumbnail_loc>https://portfolio.kayquedeleon.app/media/doriana-coruja.jpg</video:thumbnail_loc><video:title>Doriana Coruja | filme com IA por Kayque Deleon</video:title><video:description>Filme criado com inteligência artificial por Kayque Deleon, artista de IA e artista 3D.</video:description><video:content_loc>https://portfolio.kayquedeleon.app/media/doriana-coruja.mp4</video:content_loc></video:video>
     <video:video><video:thumbnail_loc>https://portfolio.kayquedeleon.app/media/maeterra.jpg</video:thumbnail_loc><video:title>Maeterra | filme com IA por Kayque Deleon</video:title><video:description>Filme criado com inteligência artificial por Kayque Deleon, artista de IA e artista 3D.</video:description><video:content_loc>https://portfolio.kayquedeleon.app/media/maeterra.mp4</video:content_loc></video:video>
     <video:video><video:thumbnail_loc>https://portfolio.kayquedeleon.app/media/bis-biscoitos.jpg</video:thumbnail_loc><video:title>Bis Biscoitos | filme com IA por Kayque Deleon</video:title><video:description>Filme criado com inteligência artificial por Kayque Deleon, artista de IA e artista 3D.</video:description><video:content_loc>https://portfolio.kayquedeleon.app/media/bis-biscoitos.mp4</video:content_loc></video:video>
+  </url>
+  <url>
+    <loc>https://portfolio.kayquedeleon.app/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://portfolio.kayquedeleon.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://portfolio.kayquedeleon.app/en/"/>
+    <image:image><image:loc>https://portfolio.kayquedeleon.app/media/kayque.jpg</image:loc></image:image>
   </url>
 </urlset>
