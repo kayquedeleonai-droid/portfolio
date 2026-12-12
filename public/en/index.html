@@ -246,6 +246,8 @@ footer h2 a,footer h2 span{color:var(--accent)}
 }
 .menu .sep{height:1px;background:var(--line);margin:6px 8px}
 @media (min-width:641px){.menu .navl{display:none}}
+.menu .navl.ig{display:none}
+@media (max-width:420px){.top .pill.accent{display:none}.menu .navl.ig{display:flex}}
 @media (prefers-reduced-motion:reduce){.strip-in{animation:none}}
 
 /* ---------- Efeitos de TV ---------- */
@@ -676,7 +678,7 @@ $("#brands").innerHTML = BRANDS.map(b => `
 // strip + menu
 const stripItems = BRANDS.map(b => `<a href="#${b.id}">${logoHTML(b)}</a>`).join("");
 $("#strip").innerHTML = stripItems + stripItems;
-$("#menu").innerHTML = `<a class="navl" href="#trabalhos">Work</a><a class="navl" href="#sobre">About</a><a class="navl" href="#contato">Contact</a><a class="navl" href="/" hreflang="pt-BR">Português</a><div class="sep navl"></div>` + BRANDS.map(b => `<a href="#${b.id}"><span class="mini">${logoHTML(b)}</span>${b.name}</a>`).join("");
+$("#menu").innerHTML = `<a class="navl" href="#trabalhos">Work</a><a class="navl" href="#sobre">About</a><a class="navl" href="#contato">Contact</a><a class="navl" href="/" hreflang="pt-BR">Português</a><a class="navl ig" href="https://www.instagram.com/kayquedeleon.ai/" target="_blank" rel="noopener">Instagram</a><div class="sep navl"></div>` + BRANDS.map(b => `<a href="#${b.id}"><span class="mini">${logoHTML(b)}</span>${b.name}</a>`).join("");
 $("#menuBtn").onclick = e => { e.stopPropagation(); $("#menu").classList.toggle("open"); };
 document.addEventListener("click", () => $("#menu").classList.remove("open"));
 
